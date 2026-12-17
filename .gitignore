@@ -1,0 +1,7 @@
+_site/
+client_secret*.json
+__pycache__/
+preview/
+windows/*.log
+windows/.last_refresh
+mac/*.log
