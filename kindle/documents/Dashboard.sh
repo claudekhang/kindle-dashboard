@@ -19,9 +19,11 @@ case "$IMAGE_URL" in
     exit 1 ;;
 esac
 
+# Đang chạy sẵn (ví dụ bị kẹt sau khi thoát): dừng bản cũ rồi chạy lại để tải ảnh mới ngay
 if pgrep -f "$DIR/loop.sh" >/dev/null 2>&1; then
-  echo "Dashboard dang chay roi."
-  exit 0
+  echo "Dashboard dang chay - khoi dong lai de tai anh moi..."
+  pkill -f "$DIR/loop.sh" 2>/dev/null
+  sleep 2
 fi
 
 echo "Dang bat dashboard..."
