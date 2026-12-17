@@ -340,6 +340,12 @@ def draw_claude_big(d, y: int, usage: dict | None, now: datetime) -> int:
     col_w = (W - 2 * MARGIN - gap) / 2
     fable = _find_fable(usage)
     _claude_mini(d, MARGIN, y, col_w, "Phiên 5 giờ", usage.get("five_hour") or {}, now)
+    if fable is None:   # tài khoản chưa có giới hạn Fable riêng → hiện phần Claude Code trong mức tuần
+        cc = _find_breakdown(usage, "claude_code")
+        if cc is not None:
+            _claude_mini(d, MARGIN + col_w + gap, y, col_w, "Claude Code (tuần)",
+                         {"utilization": cc, "resets_at": week.get("resets_at")}, now)
+            return y + 140
     _claude_mini(d, MARGIN + col_w + gap, y, col_w, "Fable", fable, now,
                  empty="chưa có số liệu Fable")
     return y + 140
@@ -367,6 +373,20 @@ def _find_fable(usage: dict) -> dict | None:
     for k, v in usage.items():
         if isinstance(v, dict) and ("fable" in k.lower() or "mythos" in k.lower()):
             return v
+    return None
+
+
+def _find_breakdown(usage: dict, key: str) -> float | None:
+    """% giới hạn tuần mà một mục (vd claude_code) đã dùng, lấy từ seven_day_breakdown trong bản thô."""
+    bd = usage.get("seven_day_breakdown")
+    if bd is None and usage.get("raw"):
+        try:
+            bd = json.loads(usage["raw"]).get("seven_day_breakdown")
+        except (ValueError, AttributeError):
+            bd = None
+    for row in (bd or {}).get("rows") or []:
+        if isinstance(row, dict) and row.get("key") == key:
+            return row.get("percent_of_limit")
     return None
 
 
