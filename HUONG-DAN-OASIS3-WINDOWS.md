@@ -5,7 +5,7 @@ Bộ này đã được chỉnh sẵn cho bạn:
 - Ảnh vẽ đúng màn **Kindle Oasis 3 (1264 × 1680)**.
 - Bố cục mặc định là **Claude**: **mức dùng Tuần** cỡ rất to ở trên cùng; ngay dưới là **Phiên 5 giờ** và **Fable**; rồi đến dải **ngày, âm lịch, thời tiết, AQI**; sau đó là **việc cần làm**, **lịch hôm nay**, **ngày mai**.
 - Phần gửi mức dùng Claude chạy trên **Windows** (thư mục `windows/`), không cần Mac.
-- Kindle tự làm mới **15 phút/lần**, cả ngày lẫn đêm.
+- Kindle tự làm mới **15 phút/lần** (0h–8h thì 4 tiếng/lần cho đỡ tốn pin).
 
 Xem ảnh mẫu: `preview/preview-claude.png`.
 

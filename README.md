@@ -118,7 +118,7 @@ Mở link ảnh trên trình duyệt, thấy ảnh dashboard là thành công. S
    https://<tên-github-của-bạn>.github.io/kindle-dashboard/<SECRET_PATH>/dashboard.png
    ```
 
-Từ giờ GitHub tự vẽ lại ảnh khoảng 15 phút/lần, cả ngày lẫn đêm. GitHub đôi khi chạy trễ 10–30 phút, chuyện bình thường.
+Từ giờ GitHub tự vẽ lại ảnh khoảng 15 phút/lần từ 8h–24h, và 4 tiếng/lần ban đêm. GitHub đôi khi chạy trễ 10–30 phút, chuyện bình thường.
 
 ---
 
@@ -130,7 +130,7 @@ Từ giờ GitHub tự vẽ lại ảnh khoảng 15 phút/lần, cả ngày lẫ
 
    Các tuỳ chọn khác trong file (có chú thích sẵn):
    - `INTERVAL_MIN=15`: ban ngày bao nhiêu phút làm mới 1 lần.
-   - `NIGHT_START=0`, `NIGHT_END=0`: tắt chế độ đêm, làm mới 15 phút/lần cả ngày. Muốn tiết kiệm pin ban đêm thì đặt `NIGHT_END=8`, `NIGHT_INTERVAL_MIN=240` (0h–8h làm mới 4 tiếng/lần).
+   - `NIGHT_START=0`, `NIGHT_END=8`, `NIGHT_INTERVAL_MIN=240`: từ 0h–8h làm mới 4 tiếng/lần cho đỡ tốn pin.
    - `LOW_BATTERY=15`: pin dưới 15% sẽ hiện chữ cảnh báo ở góc màn hình.
 2. Cắm Kindle vào máy tính, chép:
    - cả thư mục **`kindle/dashboard/`** vào **gốc ổ Kindle**, để thành `Kindle/dashboard/`
