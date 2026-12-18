@@ -74,4 +74,28 @@ if ($txt -match '"ok":\s*true') { Write-Log "OK $short" }
 else {
     if ($txt.Length -gt 160) { $txt = $txt.Substring(0, 160) }
     Write-Log "Gửi lên Apps Script lỗi: $txt"
+    exit 1
 }
+
+# GitHub hay chạy lịch trễ (có khi cả tiếng). Nếu lần vẽ gần nhất đã cũ hơn $MaxAgeMin phút
+# thì nhờ GitHub vẽ lại ngay, để Kindle có số liệu mới. Cần GitHub CLI (gh) đã đăng nhập.
+$MaxAgeMin = 20
+try {
+    $gh = (Get-Command gh -ErrorAction SilentlyContinue).Source
+    if (-not $gh) { $gh = Join-Path $env:ProgramFiles 'GitHub CLI\gh.exe' }
+    if (Test-Path $gh) {
+        $ErrorActionPreference = 'Continue'
+        $origin = (& git -C (Split-Path -Parent $Dir) remote get-url origin 2>$null) | Select-Object -First 1
+        if ($origin -match 'github\.com[:/]([^/]+/[^/.]+)') {
+            $repo = $Matches[1]
+            $last = (& $gh run list -R $repo -w update.yml -L 1 --json createdAt,status 2>$null) -join '' | ConvertFrom-Json
+            $busy = $last -and ($last[0].status -ne 'completed')
+            $ageMin = if ($last) { ((Get-Date).ToUniversalTime() - ([datetime]$last[0].createdAt).ToUniversalTime()).TotalMinutes } else { 9999 }
+            if (-not $busy -and $ageMin -gt $MaxAgeMin) {
+                & $gh workflow run update.yml -R $repo 2>$null | Out-Null
+                if ($LASTEXITCODE -eq 0) { Write-Log ("Nhờ GitHub vẽ lại (lần vẽ trước cách {0:N0} phút)" -f $ageMin) }
+                else { Write-Log 'Nhờ GitHub vẽ lại thất bại (gh workflow run)' }
+            }
+        }
+    }
+} catch { Write-Log "Không kiểm tra được GitHub: $_" }
